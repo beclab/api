@@ -107,12 +107,12 @@ type WorkloadOverlayEntrance struct {
 }
 
 const (
-	WorkloadAllowFolder       = "folder"
-	WorkloadAllowDeviceSerial = "device.serial"
-	WorkloadAllowDeviceVideo  = "device.video"
-	WorkloadAllowDeviceAudio  = "device.audio"
-	WorkloadAllowDeviceHID    = "device.hid"
-	WorkloadAllowBluetooth    = "bluetooth"
+	WorkloadAllowFolder          = "folder"
+	WorkloadAllowDeviceSerial    = "device.serial"
+	WorkloadAllowDeviceVideo     = "device.video"
+	WorkloadAllowDeviceAudio     = "device.audio"
+	WorkloadAllowDeviceHID       = "device.hid"
+	WorkloadAllowDeviceBluetooth = "device.bluetooth"
 )
 
 type OverlayGateway struct {

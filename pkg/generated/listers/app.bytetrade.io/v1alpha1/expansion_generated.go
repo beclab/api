@@ -14,6 +14,14 @@ type ApplicationListerExpansion interface{}
 // ApplicationManagerLister.
 type ApplicationManagerListerExpansion interface{}
 
+// BluetoothSessionListerExpansion allows custom methods to be added to
+// BluetoothSessionLister.
+type BluetoothSessionListerExpansion interface{}
+
+// BluetoothSessionNamespaceListerExpansion allows custom methods to be added to
+// BluetoothSessionNamespaceLister.
+type BluetoothSessionNamespaceListerExpansion interface{}
+
 // ImageManagerListerExpansion allows custom methods to be added to
 // ImageManagerLister.
 type ImageManagerListerExpansion interface{}

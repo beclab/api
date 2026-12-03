@@ -24,6 +24,10 @@ func (c *FakeAppV1alpha1) ApplicationManagers() v1alpha1.ApplicationManagerInter
 	return newFakeApplicationManagers(c)
 }
 
+func (c *FakeAppV1alpha1) BluetoothSessions(namespace string) v1alpha1.BluetoothSessionInterface {
+	return newFakeBluetoothSessions(c, namespace)
+}
+
 func (c *FakeAppV1alpha1) ImageManagers() v1alpha1.ImageManagerInterface {
 	return newFakeImageManagers(c)
 }

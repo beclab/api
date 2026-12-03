@@ -69,12 +69,19 @@ type ApplicationSpec struct {
 // of /olares/attachments/<name>. Node is required only for physical devices
 // and node-local external folders.
 type Attachment struct {
-	Workload string `json:"workload"`
-	Type     string `json:"type"`
-	Ref      string `json:"ref"`
-	Node     string `json:"node,omitempty"`
-	Name     string `json:"name,omitempty"`
+	Workload    string   `json:"workload"`
+	Type        string   `json:"type"`
+	Ref         string   `json:"ref"`
+	Node        string   `json:"node,omitempty"`
+	Name        string   `json:"name,omitempty"`
+	Permissions []string `json:"permissions,omitempty"`
 }
+
+const (
+	AttachmentPermissionAudioCapture  = "audio.capture"
+	AttachmentPermissionAudioPlayback = "audio.playback"
+	AttachmentPermissionGamepadInput  = "gamepad.input"
+)
 
 type ACL struct {
 	Action string   `json:"action,omitempty" yaml:"action,omitempty"`

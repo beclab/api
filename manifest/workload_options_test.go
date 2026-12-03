@@ -17,6 +17,7 @@ func TestWorkloadOptionsJSONRoundTrip(t *testing.T) {
 					{Type: WorkloadAllowFolder, Containers: []string{"frigate"}},
 					{Type: WorkloadAllowDeviceVideo, Containers: []string{"frigate"}},
 					{Type: WorkloadAllowDeviceBluetooth, Containers: []string{"frigate"}},
+					{Type: WorkloadAllowDeviceGamepad, Containers: []string{"frigate"}},
 				},
 				OverlayGateway: &WorkloadOverlayGateway{
 					Entrances: []WorkloadOverlayEntrance{{
@@ -39,7 +40,7 @@ func TestWorkloadOptionsJSONRoundTrip(t *testing.T) {
 	if option.Replicas == nil || *option.Replicas != 1 {
 		t.Fatalf("replicas = %v, want 1", option.Replicas)
 	}
-	if len(option.Allow) != 3 || option.Allow[1].Type != WorkloadAllowDeviceVideo || option.Allow[2].Type != WorkloadAllowDeviceBluetooth {
+	if len(option.Allow) != 4 || option.Allow[1].Type != WorkloadAllowDeviceVideo || option.Allow[2].Type != WorkloadAllowDeviceBluetooth || option.Allow[3].Type != WorkloadAllowDeviceGamepad {
 		t.Fatalf("allow = %#v", option.Allow)
 	}
 	if option.OverlayGateway == nil || len(option.OverlayGateway.Entrances) != 1 {

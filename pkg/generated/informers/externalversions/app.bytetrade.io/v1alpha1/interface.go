@@ -14,6 +14,8 @@ type Interface interface {
 	Applications() ApplicationInformer
 	// ApplicationManagers returns a ApplicationManagerInformer.
 	ApplicationManagers() ApplicationManagerInformer
+	// BluetoothSessions returns a BluetoothSessionInformer.
+	BluetoothSessions() BluetoothSessionInformer
 	// ImageManagers returns a ImageManagerInformer.
 	ImageManagers() ImageManagerInformer
 }
@@ -42,6 +44,11 @@ func (v *version) Applications() ApplicationInformer {
 // ApplicationManagers returns a ApplicationManagerInformer.
 func (v *version) ApplicationManagers() ApplicationManagerInformer {
 	return &applicationManagerInformer{factory: v.factory, tweakListOptions: v.tweakListOptions}
+}
+
+// BluetoothSessions returns a BluetoothSessionInformer.
+func (v *version) BluetoothSessions() BluetoothSessionInformer {
+	return &bluetoothSessionInformer{factory: v.factory, namespace: v.namespace, tweakListOptions: v.tweakListOptions}
 }
 
 // ImageManagers returns a ImageManagerInformer.

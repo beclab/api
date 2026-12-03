@@ -113,6 +113,7 @@ const (
 	WorkloadAllowDeviceAudio     = "device.audio"
 	WorkloadAllowDeviceHID       = "device.hid"
 	WorkloadAllowDeviceBluetooth = "device.bluetooth"
+	WorkloadAllowDeviceGamepad   = "device.gamepad"
 )
 
 type OverlayGateway struct {

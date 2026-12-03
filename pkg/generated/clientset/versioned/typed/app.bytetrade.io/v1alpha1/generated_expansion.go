@@ -8,4 +8,8 @@ type ApplicationExpansion interface{}
 
 type ApplicationManagerExpansion interface{}
 
+type BluetoothSessionExpansion interface{}
+
+type DeviceAccessGrantExpansion interface{}
+
 type ImageManagerExpansion interface{}

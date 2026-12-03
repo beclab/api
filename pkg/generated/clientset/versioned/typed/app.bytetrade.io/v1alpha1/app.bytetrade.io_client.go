@@ -15,6 +15,8 @@ type AppV1alpha1Interface interface {
 	AppImagesGetter
 	ApplicationsGetter
 	ApplicationManagersGetter
+	BluetoothSessionsGetter
+	DeviceAccessGrantsGetter
 	ImageManagersGetter
 }
 
@@ -33,6 +35,14 @@ func (c *AppV1alpha1Client) Applications() ApplicationInterface {
 
 func (c *AppV1alpha1Client) ApplicationManagers() ApplicationManagerInterface {
 	return newApplicationManagers(c)
+}
+
+func (c *AppV1alpha1Client) BluetoothSessions(namespace string) BluetoothSessionInterface {
+	return newBluetoothSessions(c, namespace)
+}
+
+func (c *AppV1alpha1Client) DeviceAccessGrants(namespace string) DeviceAccessGrantInterface {
+	return newDeviceAccessGrants(c, namespace)
 }
 
 func (c *AppV1alpha1Client) ImageManagers() ImageManagerInterface {

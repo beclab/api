@@ -1,0 +1,445 @@
+{
+  "states": [
+    {
+      "state": "applyEnvFailed",
+      "ops": [
+        "uninstall",
+        "stop",
+        "applyEnv"
+      ],
+      "classes": [
+        "failed"
+      ]
+    },
+    {
+      "state": "applyingEnv",
+      "ops": [
+        "stop",
+        "cancel"
+      ],
+      "classes": [
+        "operating",
+        "cancelable"
+      ]
+    },
+    {
+      "state": "applyingEnvCancelFailed",
+      "ops": [
+        "uninstall",
+        "cancel"
+      ],
+      "classes": [
+        "cancelFailed"
+      ]
+    },
+    {
+      "state": "applyingEnvCanceling",
+      "ops": [],
+      "classes": [
+        "operating",
+        "canceling"
+      ]
+    },
+    {
+      "state": "downloadFailed",
+      "ops": [
+        "install"
+      ],
+      "classes": [
+        "reinstallable",
+        "failed"
+      ]
+    },
+    {
+      "state": "downloading",
+      "ops": [
+        "cancel"
+      ],
+      "classes": [
+        "operating",
+        "cancelable"
+      ]
+    },
+    {
+      "state": "downloadingCancelFailed",
+      "ops": [
+        "cancel"
+      ],
+      "classes": [
+        "cancelFailed"
+      ]
+    },
+    {
+      "state": "downloadingCanceled",
+      "ops": [
+        "install"
+      ],
+      "classes": [
+        "reinstallable",
+        "canceled"
+      ]
+    },
+    {
+      "state": "downloadingCanceling",
+      "ops": [],
+      "classes": [
+        "operating",
+        "canceling"
+      ]
+    },
+    {
+      "state": "initializing",
+      "ops": [
+        "cancel"
+      ],
+      "classes": [
+        "operating",
+        "cancelable"
+      ]
+    },
+    {
+      "state": "initializingCancelFailed",
+      "ops": [
+        "uninstall",
+        "cancel"
+      ],
+      "classes": [
+        "cancelFailed"
+      ]
+    },
+    {
+      "state": "initializingCanceling",
+      "ops": [],
+      "classes": [
+        "operating",
+        "canceling"
+      ]
+    },
+    {
+      "state": "installFailed",
+      "ops": [
+        "uninstall"
+      ],
+      "classes": [
+        "failed"
+      ]
+    },
+    {
+      "state": "installing",
+      "ops": [
+        "cancel"
+      ],
+      "classes": [
+        "operating",
+        "cancelable"
+      ]
+    },
+    {
+      "state": "installingCancelFailed",
+      "ops": [
+        "uninstall",
+        "cancel"
+      ],
+      "classes": [
+        "cancelFailed"
+      ]
+    },
+    {
+      "state": "installingCanceled",
+      "ops": [
+        "install"
+      ],
+      "classes": [
+        "reinstallable",
+        "canceled"
+      ]
+    },
+    {
+      "state": "installingCanceling",
+      "ops": [],
+      "classes": [
+        "operating",
+        "canceling"
+      ]
+    },
+    {
+      "state": "pending",
+      "ops": [
+        "cancel"
+      ],
+      "classes": [
+        "operating",
+        "cancelable"
+      ]
+    },
+    {
+      "state": "pendingCancelFailed",
+      "ops": [
+        "cancel"
+      ],
+      "classes": [
+        "cancelFailed"
+      ]
+    },
+    {
+      "state": "pendingCanceled",
+      "ops": [
+        "install"
+      ],
+      "classes": [
+        "reinstallable",
+        "canceled"
+      ]
+    },
+    {
+      "state": "pendingCanceling",
+      "ops": [],
+      "classes": [
+        "operating",
+        "canceling"
+      ]
+    },
+    {
+      "state": "resumeFailed",
+      "ops": [
+        "uninstall",
+        "resume",
+        "applyEnv"
+      ],
+      "classes": [
+        "failed"
+      ]
+    },
+    {
+      "state": "resuming",
+      "ops": [
+        "stop",
+        "cancel"
+      ],
+      "classes": [
+        "operating",
+        "cancelable"
+      ]
+    },
+    {
+      "state": "resumingCancelFailed",
+      "ops": [
+        "uninstall",
+        "cancel"
+      ],
+      "classes": [
+        "cancelFailed"
+      ]
+    },
+    {
+      "state": "resumingCanceling",
+      "ops": [],
+      "classes": [
+        "operating",
+        "canceling"
+      ]
+    },
+    {
+      "state": "running",
+      "ops": [
+        "uninstall",
+        "upgrade",
+        "stop",
+        "applyEnv"
+      ],
+      "classes": []
+    },
+    {
+      "state": "stopFailed",
+      "ops": [
+        "uninstall",
+        "stop"
+      ],
+      "classes": [
+        "failed"
+      ]
+    },
+    {
+      "state": "stopped",
+      "ops": [
+        "uninstall",
+        "upgrade",
+        "resume",
+        "applyEnv"
+      ],
+      "classes": []
+    },
+    {
+      "state": "stopping",
+      "ops": [],
+      "classes": [
+        "operating"
+      ]
+    },
+    {
+      "state": "uninstallFailed",
+      "ops": [
+        "uninstall"
+      ],
+      "classes": [
+        "failed"
+      ]
+    },
+    {
+      "state": "uninstalled",
+      "ops": [
+        "install"
+      ],
+      "classes": [
+        "reinstallable"
+      ]
+    },
+    {
+      "state": "uninstalling",
+      "ops": [],
+      "classes": [
+        "operating"
+      ]
+    },
+    {
+      "state": "upgradeDownloading",
+      "ops": [
+        "cancel"
+      ],
+      "classes": [
+        "operating",
+        "cancelable"
+      ]
+    },
+    {
+      "state": "upgradeDownloadingCancelFailed",
+      "ops": [
+        "uninstall",
+        "cancel"
+      ],
+      "classes": [
+        "cancelFailed"
+      ]
+    },
+    {
+      "state": "upgradeDownloadingCanceling",
+      "ops": [],
+      "classes": [
+        "operating",
+        "canceling"
+      ]
+    },
+    {
+      "state": "upgradeFailed",
+      "ops": [
+        "uninstall",
+        "upgrade"
+      ],
+      "classes": [
+        "failed"
+      ]
+    },
+    {
+      "state": "upgradePending",
+      "ops": [
+        "cancel"
+      ],
+      "classes": [
+        "operating",
+        "cancelable"
+      ]
+    },
+    {
+      "state": "upgradePendingCancelFailed",
+      "ops": [
+        "uninstall",
+        "cancel"
+      ],
+      "classes": [
+        "cancelFailed"
+      ]
+    },
+    {
+      "state": "upgradePendingCanceling",
+      "ops": [],
+      "classes": [
+        "operating",
+        "canceling"
+      ]
+    },
+    {
+      "state": "upgrading",
+      "ops": [
+        "cancel"
+      ],
+      "classes": [
+        "operating",
+        "cancelable"
+      ]
+    },
+    {
+      "state": "upgradingCancelFailed",
+      "ops": [
+        "uninstall",
+        "cancel"
+      ],
+      "classes": [
+        "cancelFailed"
+      ]
+    },
+    {
+      "state": "upgradingCanceling",
+      "ops": [],
+      "classes": [
+        "operating",
+        "canceling"
+      ]
+    }
+  ],
+  "retired": [
+    {
+      "state": "canceled",
+      "ops": [],
+      "classes": [
+        "canceled"
+      ]
+    },
+    {
+      "state": "downloadCancelFailed",
+      "ops": [
+        "uninstall",
+        "cancel"
+      ],
+      "classes": [
+        "cancelFailed"
+      ],
+      "replacedBy": "downloadingCancelFailed"
+    },
+    {
+      "state": "installCancelFailed",
+      "ops": [
+        "uninstall",
+        "cancel"
+      ],
+      "classes": [
+        "cancelFailed"
+      ],
+      "replacedBy": "installingCancelFailed"
+    },
+    {
+      "state": "installed",
+      "ops": [],
+      "classes": [],
+      "replacedBy": "running"
+    }
+  ],
+  "ops": [
+    "install",
+    "uninstall",
+    "upgrade",
+    "stop",
+    "resume",
+    "cancel",
+    "applyEnv"
+  ]
+}

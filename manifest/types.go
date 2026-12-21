@@ -206,6 +206,9 @@ type Permission struct {
 	// LoginOlaresCLI requests a long-lived Olares credential to be mounted into the
 	// app containers. Restricted to an allowlist enforced by oac validation.
 	LoginOlaresCLI bool `yaml:"loginOlaresCLI,omitempty" json:"loginOlaresCLI,omitempty" description:"mount a long-lived Olares credential for olares-cli login"`
+	// UserDirectory requests read access to the Olares user directory for the
+	// service account named by ServiceAccount, or the app's default account.
+	UserDirectory bool `yaml:"userDirectory,omitempty" json:"userDirectory,omitempty" description:"request read access to the Olares user directory"`
 }
 
 type ProviderPermission struct {

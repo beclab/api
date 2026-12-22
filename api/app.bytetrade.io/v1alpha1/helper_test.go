@@ -26,6 +26,32 @@ func newV1App(spec ApplicationSpec) *Application {
 	}
 }
 
+func TestEffectiveEntrancePrefixes(t *testing.T) {
+	terminal := Entrance{Name: "terminal"}
+	admin := Entrance{Name: "admin", Invisible: true}
+	dev1455 := Entrance{Type: EntranceTypeDev, Port: 1455}
+	dev9000 := Entrance{Type: EntranceTypeDev, Port: 9000}
+
+	for _, tc := range []struct {
+		name      string
+		entrances Entrances
+		want      []string
+	}{
+		{"ordinary alone", Entrances{terminal}, []string{"ff9b1299"}},
+		{"ordinary with dev", Entrances{terminal, dev1455}, []string{"ff9b1299", "ff9b1299-1455"}},
+		{"dev alone", Entrances{dev1455}, []string{"ff9b1299-1455"}},
+		{"ordinary and invisible", Entrances{terminal, admin}, []string{"ff9b12990", "ff9b12991"}},
+		{"dev interleaved", Entrances{dev9000, terminal, dev1455, admin}, []string{"ff9b1299-9000", "ff9b12990", "ff9b1299-1455", "ff9b12991"}},
+		{"dev reordered", Entrances{terminal, dev1455, admin, dev9000}, []string{"ff9b12990", "ff9b1299-1455", "ff9b12991", "ff9b1299-9000"}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			if got := tc.entrances.EffectivePrefixes("ff9b1299"); !reflect.DeepEqual(got, tc.want) {
+				t.Fatalf("prefixes = %v, want %v", got, tc.want)
+			}
+		})
+	}
+}
+
 func TestIsShared(t *testing.T) {
 	tests := []struct {
 		name string

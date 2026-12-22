@@ -277,6 +277,45 @@ func (es Entrances) EntranceIDs(appid string) []string {
 	return ids
 }
 
+// EntranceTypeDev identifies a development entrance backed by a pod port.
+const EntranceTypeDev = "dev"
+
+// EffectiveEntrancePrefixes returns the default hostname prefix of each entrance
+// in input order. Dev entrances are addressed by port and do not participate in
+// the count or indexing of ordinary entrances.
+func EffectiveEntrancePrefixes(entrances []*Entrance, appid string) []string {
+	ordinaryCount := 0
+	for _, e := range entrances {
+		if e != nil && e.Type != EntranceTypeDev {
+			ordinaryCount++
+		}
+	}
+
+	prefixes := make([]string, len(entrances))
+	ordinaryIndex := 0
+	for i, e := range entrances {
+		if e == nil {
+			continue
+		}
+		if e.Type == EntranceTypeDev {
+			prefixes[i] = fmt.Sprintf("%s-%d", appid, e.Port)
+			continue
+		}
+		prefixes[i] = EntranceID(appid, ordinaryIndex, ordinaryCount)
+		ordinaryIndex++
+	}
+	return prefixes
+}
+
+// EffectivePrefixes applies the effective entrance naming rules to a slice of values.
+func (es Entrances) EffectivePrefixes(appid string) []string {
+	entrances := make([]*Entrance, len(es))
+	for i := range es {
+		entrances[i] = &es[i]
+	}
+	return EffectiveEntrancePrefixes(entrances, appid)
+}
+
 // ForZone returns a copy of the list with each entry's URL rewritten to
 // "<entranceID>.<zone>" for the given appid, honouring the single-entrance
 // rule. The receiver is never mutated.
@@ -520,10 +559,20 @@ func (app *Application) GenEntranceURLs(zone string) ([]Entrance, error) {
 }
 
 func ResolveEntranceIDWithDefaultThirdLevelDomainOverride(entrances []*Entrance, index int, appid string, configs []DefaultThirdLevelDomainConfig) string {
+	prefix := EntranceID(appid, index, len(entrances))
+	if len(configs) == 0 {
+		return prefix
+	}
+	return ApplyDefaultThirdLevelDomainOverride(entrances[index].Name, prefix, configs)
+}
+
+// ApplyDefaultThirdLevelDomainOverride keeps a configured hostname ahead of the
+// caller's default prefix.
+func ApplyDefaultThirdLevelDomainOverride(entranceName, prefix string, configs []DefaultThirdLevelDomainConfig) string {
 	for _, cfg := range configs {
-		if cfg.EntranceName == entrances[index].Name && cfg.ThirdLevelDomain != "" {
+		if cfg.EntranceName == entranceName && cfg.ThirdLevelDomain != "" {
 			return cfg.ThirdLevelDomain
 		}
 	}
-	return EntranceID(appid, index, len(entrances))
+	return prefix
 }

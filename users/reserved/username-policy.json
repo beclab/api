@@ -1,0 +1,348 @@
+{
+  "schemaVersion": 1,
+  "minLength": 2,
+  "maxLength": 63,
+  "allowedCharacters": "abcdefghijklmnopqrstuvwxyz0123456789",
+  "reservedWords": [
+    {
+      "name": "bfl",
+      "reason": "Preserves legacy reservations for Kubernetes and Olares names."
+    },
+    {
+      "name": "bytetrade",
+      "reason": "Preserves legacy reservations for Kubernetes and Olares names."
+    },
+    {
+      "name": "default",
+      "reason": "Preserves legacy reservations for Kubernetes and Olares names."
+    },
+    {
+      "name": "kube",
+      "reason": "Preserves legacy reservations for Kubernetes and Olares names."
+    },
+    {
+      "name": "kubekey",
+      "reason": "Preserves legacy reservations for Kubernetes and Olares names."
+    },
+    {
+      "name": "kubernetes",
+      "reason": "Preserves legacy reservations for Kubernetes and Olares names."
+    },
+    {
+      "name": "kubesphere",
+      "reason": "Preserves legacy reservations for Kubernetes and Olares names."
+    },
+    {
+      "name": "os",
+      "reason": "Preserves legacy reservations for Kubernetes and Olares names."
+    },
+    {
+      "name": "pod",
+      "reason": "Preserves legacy reservations for Kubernetes and Olares names."
+    },
+    {
+      "name": "project",
+      "reason": "Preserves legacy reservations for Kubernetes and Olares names."
+    },
+    {
+      "name": "space",
+      "reason": "Preserves legacy reservations for Kubernetes and Olares names."
+    },
+    {
+      "name": "system",
+      "reason": "Preserves legacy reservations for Kubernetes and Olares names."
+    },
+    {
+      "name": "tapr",
+      "reason": "Preserves legacy reservations for Kubernetes and Olares names."
+    },
+    {
+      "name": "user",
+      "reason": "Preserves legacy reservations for Kubernetes and Olares names."
+    },
+    {
+      "name": "framework",
+      "reason": "Reserves namespace suffixes used by shared apps, middleware, and system components."
+    },
+    {
+      "name": "gateway",
+      "reason": "Reserves namespace suffixes used by shared apps, middleware, and system components."
+    },
+    {
+      "name": "gpu",
+      "reason": "Reserves namespace suffixes used by shared apps, middleware, and system components."
+    },
+    {
+      "name": "mesh",
+      "reason": "Reserves namespace suffixes used by shared apps, middleware, and system components."
+    },
+    {
+      "name": "middleware",
+      "reason": "Reserves namespace suffixes used by shared apps, middleware, and system components."
+    },
+    {
+      "name": "network",
+      "reason": "Reserves namespace suffixes used by shared apps, middleware, and system components."
+    },
+    {
+      "name": "platform",
+      "reason": "Reserves namespace suffixes used by shared apps, middleware, and system components."
+    },
+    {
+      "name": "protected",
+      "reason": "Reserves namespace suffixes used by shared apps, middleware, and system components."
+    },
+    {
+      "name": "shared",
+      "reason": "Reserves namespace suffixes used by shared apps, middleware, and system components."
+    },
+    {
+      "name": "admin",
+      "reason": "Distinguishes usernames from roles and special identities."
+    },
+    {
+      "name": "administrator",
+      "reason": "Distinguishes usernames from roles and special identities."
+    },
+    {
+      "name": "anonymous",
+      "reason": "Distinguishes usernames from roles and special identities."
+    },
+    {
+      "name": "everyone",
+      "reason": "Distinguishes usernames from roles and special identities."
+    },
+    {
+      "name": "guest",
+      "reason": "Distinguishes usernames from roles and special identities."
+    },
+    {
+      "name": "nobody",
+      "reason": "Distinguishes usernames from roles and special identities."
+    },
+    {
+      "name": "owner",
+      "reason": "Distinguishes usernames from roles and special identities."
+    },
+    {
+      "name": "public",
+      "reason": "Distinguishes usernames from roles and special identities."
+    },
+    {
+      "name": "root",
+      "reason": "Distinguishes usernames from roles and special identities."
+    },
+    {
+      "name": "service",
+      "reason": "Distinguishes usernames from roles and special identities."
+    },
+    {
+      "name": "visitor",
+      "reason": "Distinguishes usernames from roles and special identities."
+    },
+    {
+      "name": "beclab",
+      "reason": "Protects platform brands and official accounts from impersonation."
+    },
+    {
+      "name": "larepass",
+      "reason": "Protects platform brands and official accounts from impersonation."
+    },
+    {
+      "name": "official",
+      "reason": "Protects platform brands and official accounts from impersonation."
+    },
+    {
+      "name": "olares",
+      "reason": "Protects platform brands and official accounts from impersonation."
+    },
+    {
+      "name": "security",
+      "reason": "Protects platform brands and official accounts from impersonation."
+    },
+    {
+      "name": "support",
+      "reason": "Protects platform brands and official accounts from impersonation."
+    },
+    {
+      "name": "terminus",
+      "reason": "Protects platform brands and official accounts from impersonation."
+    },
+    {
+      "name": "termipass",
+      "reason": "Protects platform brands and official accounts from impersonation."
+    },
+    {
+      "name": "account",
+      "reason": "Reserves subdomain labels for platform use."
+    },
+    {
+      "name": "api",
+      "reason": "Reserves subdomain labels for platform use."
+    },
+    {
+      "name": "app",
+      "reason": "Reserves subdomain labels for platform use."
+    },
+    {
+      "name": "apps",
+      "reason": "Reserves subdomain labels for platform use."
+    },
+    {
+      "name": "auth",
+      "reason": "Reserves subdomain labels for platform use."
+    },
+    {
+      "name": "blog",
+      "reason": "Reserves subdomain labels for platform use."
+    },
+    {
+      "name": "cdn",
+      "reason": "Reserves subdomain labels for platform use."
+    },
+    {
+      "name": "dev",
+      "reason": "Reserves subdomain labels for platform use."
+    },
+    {
+      "name": "dns",
+      "reason": "Reserves subdomain labels for platform use."
+    },
+    {
+      "name": "docs",
+      "reason": "Reserves subdomain labels for platform use."
+    },
+    {
+      "name": "help",
+      "reason": "Reserves subdomain labels for platform use."
+    },
+    {
+      "name": "login",
+      "reason": "Reserves subdomain labels for platform use."
+    },
+    {
+      "name": "mail",
+      "reason": "Reserves subdomain labels for platform use."
+    },
+    {
+      "name": "ns",
+      "reason": "Reserves subdomain labels for platform use."
+    },
+    {
+      "name": "smtp",
+      "reason": "Reserves subdomain labels for platform use."
+    },
+    {
+      "name": "static",
+      "reason": "Reserves subdomain labels for platform use."
+    },
+    {
+      "name": "status",
+      "reason": "Reserves subdomain labels for platform use."
+    },
+    {
+      "name": "test",
+      "reason": "Reserves subdomain labels for platform use."
+    },
+    {
+      "name": "vpn",
+      "reason": "Reserves subdomain labels for platform use."
+    },
+    {
+      "name": "www",
+      "reason": "Reserves subdomain labels for platform use."
+    },
+    {
+      "name": "drive",
+      "reason": "Reserves names used in Files sharing URLs and paths."
+    },
+    {
+      "name": "share",
+      "reason": "Reserves names used in Files sharing URLs and paths."
+    },
+    {
+      "name": "argo",
+      "reason": "Distinguishes usernames from system components in namespaces, service names, and logs."
+    },
+    {
+      "name": "authelia",
+      "reason": "Distinguishes usernames from system components in namespaces, service names, and logs."
+    },
+    {
+      "name": "backup",
+      "reason": "Distinguishes usernames from system components in namespaces, service names, and logs."
+    },
+    {
+      "name": "citus",
+      "reason": "Distinguishes usernames from system components in namespaces, service names, and logs."
+    },
+    {
+      "name": "desktop",
+      "reason": "Distinguishes usernames from system components in namespaces, service names, and logs."
+    },
+    {
+      "name": "files",
+      "reason": "Distinguishes usernames from system components in namespaces, service names, and logs."
+    },
+    {
+      "name": "headscale",
+      "reason": "Distinguishes usernames from system components in namespaces, service names, and logs."
+    },
+    {
+      "name": "juicefs",
+      "reason": "Distinguishes usernames from system components in namespaces, service names, and logs."
+    },
+    {
+      "name": "lldap",
+      "reason": "Distinguishes usernames from system components in namespaces, service names, and logs."
+    },
+    {
+      "name": "market",
+      "reason": "Distinguishes usernames from system components in namespaces, service names, and logs."
+    },
+    {
+      "name": "minio",
+      "reason": "Distinguishes usernames from system components in namespaces, service names, and logs."
+    },
+    {
+      "name": "nats",
+      "reason": "Distinguishes usernames from system components in namespaces, service names, and logs."
+    },
+    {
+      "name": "postgres",
+      "reason": "Distinguishes usernames from system components in namespaces, service names, and logs."
+    },
+    {
+      "name": "redis",
+      "reason": "Distinguishes usernames from system components in namespaces, service names, and logs."
+    },
+    {
+      "name": "router",
+      "reason": "Distinguishes usernames from system components in namespaces, service names, and logs."
+    },
+    {
+      "name": "samba",
+      "reason": "Distinguishes usernames from system components in namespaces, service names, and logs."
+    },
+    {
+      "name": "seafile",
+      "reason": "Distinguishes usernames from system components in namespaces, service names, and logs."
+    },
+    {
+      "name": "search",
+      "reason": "Distinguishes usernames from system components in namespaces, service names, and logs."
+    },
+    {
+      "name": "settings",
+      "reason": "Distinguishes usernames from system components in namespaces, service names, and logs."
+    },
+    {
+      "name": "vault",
+      "reason": "Distinguishes usernames from system components in namespaces, service names, and logs."
+    },
+    {
+      "name": "velero",
+      "reason": "Distinguishes usernames from system components in namespaces, service names, and logs."
+    }
+  ]
+}

@@ -75,6 +75,9 @@ type CredentialAccess struct {
 	// Owner is the installing user from the install record. Unlike spec.owner
 	// it does not come from labels the app can edit.
 	Owner string `json:"owner"`
+	// Installation is the UID of the app's namespace. It survives upgrades and
+	// restarts but not a reinstall, so a consent given earlier can be told apart.
+	Installation string `json:"installation"`
 	// Shared means one instance serves every user, so each read names a user.
 	Shared   bool                `json:"shared,omitempty"`
 	Requests []CredentialRequest `json:"requests"`

@@ -72,6 +72,9 @@ type ApplicationSpec struct {
 // what it may ask for. It does not grant access; each user consents separately.
 type CredentialAccess struct {
 	ServiceAccount string `json:"serviceAccount"`
+	// Owner is the installing user from the install record. Unlike spec.owner
+	// it does not come from labels the app can edit.
+	Owner string `json:"owner"`
 	// Shared means one instance serves every user, so each read names a user.
 	Shared   bool                `json:"shared,omitempty"`
 	Requests []CredentialRequest `json:"requests"`

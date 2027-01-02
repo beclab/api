@@ -209,7 +209,26 @@ type Permission struct {
 	// UserDirectory requests read access to the Olares user directory for the
 	// service account named by ServiceAccount, or the app's default account.
 	UserDirectory bool `yaml:"userDirectory,omitempty" json:"userDirectory,omitempty" description:"request read access to the Olares user directory"`
+	// Credentials lists the saved user credentials the app asks to read. Each
+	// user must still consent before anything is readable.
+	Credentials []CredentialPermission `yaml:"credentials,omitempty" json:"credentials,omitempty" description:"user credentials the app asks to read"`
 }
+
+// CredentialPermission is one credential request. Name is unique within the
+// app and only matches the request to its translated Reason.
+type CredentialPermission struct {
+	Name string `yaml:"name" json:"name"`
+	Kind string `yaml:"kind" json:"kind"`
+	// Sites applies to cookies; each entry also covers its subdomains.
+	Sites []string `yaml:"sites,omitempty" json:"sites,omitempty"`
+	// Provider and Scope apply to account credentials.
+	Provider string   `yaml:"provider,omitempty" json:"provider,omitempty"`
+	Scope    string   `yaml:"scope,omitempty" json:"scope,omitempty"`
+	Access   []string `yaml:"access,omitempty" json:"access,omitempty"`
+	Reason   string   `yaml:"reason,omitempty" json:"reason,omitempty"`
+}
+
+const CredentialKindCookie = "cookie"
 
 type ProviderPermission struct {
 	AppName      string                 `yaml:"appName,omitempty" json:"appName,omitempty"`

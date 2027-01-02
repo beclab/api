@@ -62,6 +62,33 @@ type ApplicationSpec struct {
 	// Attachments contains app-level folder and physical-device selections.
 	// Runtime status and display metadata are deliberately not persisted here.
 	Attachments []Attachment `json:"attachments,omitempty"`
+
+	// Credentials records what the installed manifest asks to read. Only
+	// app-service writes it.
+	Credentials *CredentialAccess `json:"credentials,omitempty"`
+}
+
+// CredentialAccess identifies the workload allowed to ask for credentials and
+// what it may ask for. It does not grant access; each user consents separately.
+type CredentialAccess struct {
+	ServiceAccount string `json:"serviceAccount"`
+	// Owner is the installing user from the install record. Unlike spec.owner
+	// it does not come from labels the app can edit.
+	Owner string `json:"owner"`
+	// Installation is the UID of the app's namespace. It survives upgrades and
+	// restarts but not a reinstall, so a consent given earlier can be told apart.
+	Installation string `json:"installation"`
+	// Shared means one instance serves every user, so each read names a user.
+	Shared   bool                `json:"shared,omitempty"`
+	Requests []CredentialRequest `json:"requests"`
+}
+
+type CredentialRequest struct {
+	Name  string   `json:"name"`
+	Kind  string   `json:"kind"`
+	Sites []string `json:"sites,omitempty"`
+	// Reason is keyed by locale.
+	Reason map[string]string `json:"reason,omitempty"`
 }
 
 // Attachment binds one workload to a user-selected folder or physical device.
